@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Commercial Management System</title>
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js">
 <link rel="icon" type="image/png" href="data:image/png;base64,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">
 
 <style>
@@ -24,7 +25,7 @@
   body{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
   button,input,select,textarea{font:inherit;color:inherit}
   .app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
-  /* Sidebar */
+  
   .side{background:var(--navy);color:#dbe4ef;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
   .brand{padding:16px 14px 14px;border-bottom:1px solid rgba(255,255,255,.08)}
   .brand .logo-card{background:#fff;border-radius:12px;padding:12px 12px 10px;box-shadow:0 4px 14px rgba(0,0,0,.25);position:relative;overflow:hidden}
@@ -44,7 +45,7 @@
   .side-foot input{width:100%;margin-top:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;border-radius:6px;padding:6px 8px}
   .side-foot button{margin-top:8px;background:none;border:1px solid rgba(255,255,255,.2);color:#dbe4ef;border-radius:6px;padding:5px 10px;cursor:pointer}
   .mode{display:inline-block;margin-top:6px;font-size:11px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.1)}
-  /* Main */
+  
   main{padding:24px 28px 48px;min-width:0;position:relative}
   main::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--swoosh)}
   .mob-logo{display:none}
@@ -138,7 +139,7 @@
   .feed .av{width:26px;height:26px;font-size:10px}
   .feed .t{font-size:13px}
   .feed .m{font-size:12px;color:var(--muted)}
-  /* Modal */
+  
   .ov{position:fixed;inset:0;background:rgba(15,34,56,.45);display:none;align-items:flex-start;justify-content:center;padding:6vh 16px;z-index:50;overflow:auto}
   .ov.show{display:flex}
   .modal{background:#fff;border-radius:12px;width:100%;max-width:520px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
@@ -209,7 +210,7 @@
     .print-logo{display:block;width:200px;margin-bottom:12px} main::before{display:none}
   }
 
-
+  
   body{background:#eef3f9}
   main{background:
       radial-gradient(1200px 500px at 100% 100%, rgba(106,51,136,.06), transparent 60%),
@@ -340,11 +341,11 @@
 
 <div class="ov" id="ov"><div class="modal" id="modal"></div></div>
 <div class="toast" id="toast"></div>
-<div class="auth show" id="auth">
+<div class="auth" id="auth">
   <div class="auth-card"><div class="auth-in">
     <img class="logo-img" alt="Tanzania East Africa Gateway Terminal">
     <div class="auth-title">Commercial Management System</div>
-    <div id="authBody"><div class="auth-msg"><p>Loading…</p></div></div>
+    <div id="authBody"></div>
   </div></div>
 </div>
 
@@ -487,17 +488,17 @@ const Store = {
   },
   async insert(t,row){
     const { data, error } = await sb.from(T(t)).insert(row).select().single();
-    if (error) throw error; cache[t].unshift(data);
+    if (error) throw error; cache[t].unshift(data); saveCache();
   },
   async update(t,id,row){
     row.updated_at = new Date().toISOString();
     const { data, error } = await sb.from(T(t)).update(row).eq('id',id).select().single();
     if (error) throw error;
-    cache[t] = cache[t].map(r => r.id===id ? data : r);
+    cache[t] = cache[t].map(r => r.id===id ? data : r); saveCache();
   },
   async remove(t,id){
     const { error } = await sb.from(T(t)).delete().eq('id',id); if (error) throw error;
-    cache[t] = cache[t].filter(r => r.id!==id);
+    cache[t] = cache[t].filter(r => r.id!==id); saveCache();
   }
 };
 
@@ -1236,6 +1237,7 @@ async function doSignIn(e){
   const u = cleanUser($('aUser').value), pw = $('aPass').value;
   if (!u || !pw) return $('aErr').textContent = 'Enter your username and password.';
   authState.username = u; busy(true, 'Signing in…');
+  try{ await connect(); }catch(err){ busy(false, 'Sign in'); $('aErr').textContent = 'Could not reach the server. Check your internet connection.'; return; }
   const { data, error } = await sb.auth.signInWithPassword({ email: toEmail(u), password: pw });
   if (error){
     busy(false, 'Sign in');
@@ -1245,33 +1247,62 @@ async function doSignIn(e){
   user = data.user; afterLogin();
 }
 async function afterLogin(){
+  
   const { data, error } = await sb.from('sl_profiles').select('*').eq('user_id', user.id).maybeSingle();
-  if (error) return showAuth('error', error.message);
+  if (error){ if (appShown) return; busy(false, 'Sign in'); return showAuth('error', error.message); }
+  if (!data || data.status !== 'active'){
+    clearCache(); appShown = false; profile = data;
+    return showAuth(!data ? 'noaccess' : data.status==='pending' ? 'pending' : 'disabled');
+  }
+  const before = appShown ? JSON.stringify([profile, cache, users]) : '';
   profile = data;
-  if (!profile) return showAuth('noaccess');
-  if (profile.status !== 'active') return showAuth(profile.status==='pending' ? 'pending' : 'disabled');
-  $('auth').classList.remove('show'); document.body.classList.remove('locked');
-  start();
-}
-
-
-function loadScript(src){ return new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); }); }
-async function start(){
-  current = location.hash.slice(1);
-  $('main').innerHTML = `<div class="empty">Loading…</div>`;
   try{ await Store.loadAll(); await loadUsers(); }
-  catch(e){ $('main').innerHTML = `<div class="empty"><b>Could not load data</b>${esc(e.message||e)}</div>`; return; }
-  render();
+  catch(e){
+    if (appShown) return;                       
+    busy(false, 'Sign in'); const el = $('aErr'); if (el) el.textContent = 'Could not load data: ' + (e.message||e); return;
+  }
+  saveCache();
+  if (!appShown){ current = location.hash.slice(1); showApp(); render(); return; }
+  if (JSON.stringify([profile, cache, users]) !== before) render();   
 }
-async function signOut(){ try{ await sb.auth.signOut(); }catch(e){} location.hash = ''; location.reload(); }
-(async function init(){
-  try{
+
+
+const CACHE_KEY = 'cms_cache_v1';
+let appShown = false, sbReady = null;
+function saveCache(){ try{ if (profile) localStorage.setItem(CACHE_KEY, JSON.stringify({ profile, users, data: cache })); }catch(e){} }
+function readCache(){ try{ return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); }catch(e){ return null; } }
+function clearCache(){ try{ localStorage.removeItem(CACHE_KEY); }catch(e){} }
+function hasStoredSession(){ try{ return Object.keys(localStorage).some(k => /^sb-.+-auth-token$/.test(k)); }catch(e){ return false; } }
+function showApp(){ $('auth').classList.remove('show'); document.body.classList.remove('locked'); appShown = true; }
+function loadScript(src){ return new Promise((ok,no)=>{ const s=document.createElement('script'); s.src=src; s.onload=ok; s.onerror=no; document.head.appendChild(s); }); }
+function connect(){
+  return sbReady ||= (async () => {
     if (!window.supabase) await loadScript(CONFIG.SUPABASE_JS);
     sb = window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY);
+    return sb;
+  })().catch(e => { sbReady = null; throw e; });
+}
+async function signOut(){ clearCache(); try{ await connect(); await sb.auth.signOut(); }catch(e){} location.hash = ''; location.reload(); }
+(function init(){
+  const saved = readCache(), session = hasStoredSession();
+  if (saved && saved.profile && session){
+    
+    profile = saved.profile; users = saved.users || [];
+    SECTIONS.forEach(x => cache[x.key] = (saved.data && saved.data[x.key]) || []);
+    current = location.hash.slice(1); showApp(); render();
+  } else if (!session){
+    showAuth('signin');
+  } else {
+    
+    $('auth').classList.add('show');
+  }
+  connect().then(async () => {
     const { data } = await sb.auth.getSession();
     user = data.session?.user || null;
-  }catch(e){ return showAuth('error', 'Could not reach the server. Check your internet connection.'); }
-  if (user) afterLogin(); else showAuth('signin');
+    if (user) return afterLogin();
+    if (appShown){ clearCache(); appShown = false; }
+    if (!$('aUser')) showAuth('signin');
+  }).catch(() => { if (!appShown && !$('aUser')) showAuth('error', 'Could not reach the server. Check your internet connection.'); });
 })();
 </script>
 </body>
