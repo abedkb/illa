@@ -298,6 +298,17 @@
   .kpis{grid-template-columns:repeat(auto-fit,minmax(185px,1fr))}
   .tag-o{background:#eef0f4;color:#5b6475}
   .eng-kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  /* Company dropdown on section pages */
+  .co-pick{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border-radius:16px;padding:14px 18px;margin-bottom:18px;
+    border:1px solid rgba(20,66,107,.07);box-shadow:0 1px 2px rgba(10,44,75,.04),0 8px 24px rgba(10,44,75,.08)}
+  .co-pick label{font-size:12px;font-weight:700;color:#55657a;text-transform:uppercase;letter-spacing:.5px}
+  .co-pick select{flex:1 1 260px;max-width:420px;border:1px solid #cfd8e3;border-radius:10px;padding:11px 12px;font-size:15px;font-weight:600;background:#f9fbfd;color:var(--ink);cursor:pointer}
+  .co-pick select:focus{outline:2px solid var(--ring);border-color:var(--accent)}
+  .co-stat{display:flex;align-items:center;gap:10px;margin-left:auto;padding:6px 14px 6px 8px;border-radius:12px;background:color-mix(in srgb,var(--c) 8%,#fff)}
+  .co-stat b{display:block;font-size:20px;color:var(--c);line-height:1.1}
+  .co-stat > div span{font-size:12px;color:var(--muted)}
+  .co-stat .av{width:34px;height:34px;border-radius:10px}
+  @media (max-width:600px){ .co-pick select{max-width:none} .co-stat{margin-left:0} }
   /* Sidebar polish */
   .side{background:linear-gradient(180deg,#0a2c4b 0%,#08263f 55%,#0d1f3a 100%)}
   .nav a{transition:background .15s}
@@ -364,7 +375,7 @@ const COMPANIES = [
   { id:'pil',     name:'PIL',       group:'line', color:'#b5473a' },
   { id:'esl',     name:'ESL',       group:'line', color:'#2f855a' },
   { id:'dss',     name:'DSS',       group:'line', color:'#8a5a1c' },
-  { id:'shalaf',  name:'SHALAF',    group:'line', color:'#6b46c1' },
+  { id:'shalaf',  name:'SHARAF',    group:'line', color:'#6b46c1' },   // id kept as 'shalaf' so saved records stay linked
   // ICDs (Inland Container Depots)
   { id:'galco',   name:'GALCO',     group:'icd', color:'#1b6f8a' },
   { id:'jefag',   name:'JEFAG',     group:'icd', color:'#7a3b8f' },
@@ -705,16 +716,16 @@ function renderSection(tab, cid){
   let h = `<div class="head">${menuBtn()}${secIcon(tab).replace('class="av"','class="av big"')}<div><h1>${esc(sec.title)}</h1>
     <div class="sub">${c ? esc(c.name)+' · '+esc(G.one) : `Select ${G.a} ${esc(G.one)} to view and record its ${esc(sec.title.toLowerCase())}`}</div></div><div class="grow"></div>
     ${groupSwitch()}${c ? `<button class="btn pri" onclick="openForm('${tab}')">+ Add ${esc(sec.noun)}</button>` : ''}</div>`;
-  h += `<div class="picker">`;
-  for (const co of groupCos()){
-    const [v,sub] = tileInfo(tab, stats(co.id)), n = openIn(tab, co.id);
-    h += `<button class="pick-card ${co.id===cid?'on':''}" style="--c:${co.color}" onclick="goSec('${tab}','${co.id}')">
-      <span class="pc-top">${avatar(co)}<b>${esc(co.name)}</b>${n?`<span class="badge b-amber">${n} open</span>`:''}</span>
-      <span class="pc-v">${v}</span><span class="pc-s">${esc(sub)}</span></button>`;
-  }
+  const label = GROUP==='icd' ? 'ICD' : 'Shipping line';
+  h += `<div class="co-pick"><label for="coSel">${label}</label>
+    <select id="coSel" onchange="goSec('${tab}', this.value)">
+      <option value="" ${c?'':'selected'}>Select ${G.a} ${esc(G.one)}…</option>
+      ${groupCos().map(co => { const n = openIn(tab, co.id); return `<option value="${co.id}" ${co.id===cid?'selected':''}>${esc(co.name)}${n ? ` — ${n} open` : ''}</option>`; }).join('')}
+    </select>`;
+  if (c){ const [v,sub] = tileInfo(tab, stats(cid)); h += `<div class="co-stat" style="--c:${c.color}">${avatar(c)}<div><b>${v}</b><span>${esc(sub)}</span></div></div>`; }
   h += `</div>`;
   if (!c){
-    h += `<div class="panel"><div class="empty"><b>Choose ${G.a} ${esc(G.one)} above</b>Its ${esc(sec.title.toLowerCase())} records will appear here, and you can add new ones.</div></div>`;
+    h += `<div class="panel"><div class="empty"><b>Choose ${G.a} ${esc(G.one)} from the list</b>Its ${esc(sec.title.toLowerCase())} records will appear here, and you can add new ones.</div></div>`;
     $('main').innerHTML = h; return;
   }
   h += `<div class="panel"><div class="panel-h">${avatar(c)}<b>${esc(c.name)} · ${esc(sec.title)}</b></div><div class="toolbar">
